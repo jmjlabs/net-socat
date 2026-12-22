@@ -12,14 +12,14 @@ type Kind string
 
 // Supported socat address kinds.
 const (
-	KindStdio         Kind = "STDIO"
-	KindTCPConnect    Kind = "TCP"
-	KindTCPListen     Kind = "TCP-LISTEN"
-	KindUDPConnect    Kind = "UDP"
-	KindUDPListen     Kind = "UDP-LISTEN"
-	KindUnixConnect   Kind = "UNIX-CONNECT"
-	KindUnixListen    Kind = "UNIX-LISTEN"
-	KindFile          Kind = "FILE"
+	KindStdio       Kind = "STDIO"
+	KindTCPConnect  Kind = "TCP"
+	KindTCPListen   Kind = "TCP-LISTEN"
+	KindUDPConnect  Kind = "UDP"
+	KindUDPListen   Kind = "UDP-LISTEN"
+	KindUnixConnect Kind = "UNIX-CONNECT"
+	KindUnixListen  Kind = "UNIX-LISTEN"
+	KindFile        Kind = "FILE"
 )
 
 // Endpoint describes a parsed socat address descriptor and comma-separated options.

@@ -132,7 +132,12 @@ func TestTCPListenForkToTCPOriginRelay(t *testing.T) {
 
 func TestUnixDomainSocketAndUnidirectionalFilePipe(t *testing.T) {
 	tmpDir := t.TempDir()
-	sockPath := filepath.Join(tmpDir, "bridge.sock")
+	sockDir, err := os.MkdirTemp("", "socat-*")
+	if err != nil {
+		t.Fatalf("MkdirTemp: %v", err)
+	}
+	t.Cleanup(func() { _ = os.RemoveAll(sockDir) })
+	sockPath := filepath.Join(sockDir, "b.sock")
 	outFile := filepath.Join(tmpDir, "sink.txt")
 
 	left, _ := spec.Parse("STDIO")

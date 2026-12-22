@@ -88,7 +88,11 @@ func (e *Engine) Execute(req Request) Response {
 	rightDone := make(chan string, 1)
 	go func() {
 		defer sSide.Close()
-		inbound, _ := io.ReadAll(sSide)
+		inbound := make([]byte, len(req.Payload))
+		if len(inbound) > 0 {
+			n, _ := io.ReadFull(sSide, inbound)
+			inbound = inbound[:n]
+		}
 		var summary string
 		switch rightEp.Kind {
 		case spec.KindFile:

@@ -278,7 +278,23 @@ func isListener(k spec.Kind) bool {
 	return k == spec.KindTCPListen || k == spec.KindUnixListen || k == spec.KindUDPListen
 }
 
+type syncTraceWriter struct {
+	mu sync.Mutex
+	w  io.Writer
+}
+
+func (s *syncTraceWriter) Write(p []byte) (int, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.w.Write(p)
+}
+
 func runWithListener(ctx context.Context, listenEp spec.Endpoint, peerEp spec.Endpoint, stdin io.Reader, stdout io.Writer, opts BridgeOptions) (Stats, error) {
+	if opts.HexTrace != nil {
+		if _, ok := opts.HexTrace.(*syncTraceWriter); !ok {
+			opts.HexTrace = &syncTraceWriter{w: opts.HexTrace}
+		}
+	}
 	if listenEp.Kind == spec.KindUDPListen {
 		return runUDPListener(ctx, listenEp, peerEp, stdin, stdout, opts)
 	}
