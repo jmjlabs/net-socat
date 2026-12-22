@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>net-socat — Multiprotocol Address &amp; Splice Playground | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 3 — Networking &amp; Protocols</div>
+      <h1>net-socat</h1>
+      <p class="subtitle">Multiprotocol bidirectional stream relay parsing <code>TCP-LISTEN</code>, <code>TCP</code>, <code>UDP</code>, <code>UNIX-CONNECT</code>, <code>FILE</code>, and <code>STDIO</code> descriptors with <code>fork</code>, unidirectional (<code>-u</code>/<code>-U</code>), and hex-trace splicing in Go 1.27 WebAssembly.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Go 1.27 WASM...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Dual Address Descriptors</span>
+        <span>internal/spec + relay</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="tcp-fork">TCP-LISTEN,fork -&gt; TCP</button>
+        <button type="button" data-preset="unix">STDIO -&gt; UNIX-CONNECT</button>
+        <button type="button" data-preset="file-append">Unidirectional (-u) -&gt; FILE</button>
+        <button type="button" data-preset="udp">UDP-LISTEN -&gt; UDP</button>
+      </div>
+
+      <div class="field-group">
+        <label for="leftSpec">Left Endpoint Specification (Address 1)</label>
+        <input id="leftSpec" type="text" value="TCP-LISTEN:8080,fork,reuseaddr,bind=127.0.0.1" />
+      </div>
+
+      <div class="field-group">
+        <label for="rightSpec">Right Endpoint Specification (Address 2)</label>
+        <input id="rightSpec" type="text" value="TCP:10.0.4.12:9000" />
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="direction">Transfer Direction</label>
+          <select id="direction">
+            <option value="bi" selected>Bidirectional (Full-Duplex)</option>
+            <option value="-u">Left -&gt; Right Only (-u)</option>
+            <option value="-U">Right -&gt; Left Only (-U)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="hexTrace">Wire Frame Trace (-x)</label>
+          <select id="hexTrace">
+            <option value="true" selected>Enabled (&gt; / &lt; Hex Blocks)</option>
+            <option value="false">Disabled</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="payload">Left Stream Input Bytes</label>
+        <textarea id="payload">GET /v1/health HTTP/1.1
+Host: upstream.internal
+
+</textarea>
+      </div>
+
+      <button id="spliceBtn" type="button" class="btn-primary">Parse Descriptors &amp; Splice Stream</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>Parsed AST, Bridged Stream &amp; Hex Trace</span>
+        <span id="bridgeBadge">Ready</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for Go WebAssembly runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Left -&gt; Right Bytes</div>
+          <div id="mLR" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Right -&gt; Left Bytes</div>
+          <div id="mRL" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Left Kind</div>
+          <div id="mLKind" class="metric-val">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Right Kind</div>
+          <div id="mRKind" class="metric-val">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/net-socat">github.com/jmjlabs/net-socat</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./wasm_exec.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
